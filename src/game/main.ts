@@ -1,4 +1,4 @@
-import { GridScene as MainGame } from "./scenes/grid";
+import { SceneNo1 } from "./scenes/no1/sceneNo1";
 import { AUTO, Game, Scale, Types } from "phaser";
 
 // Find out more information about the Game Config at:
@@ -6,14 +6,14 @@ import { AUTO, Game, Scale, Types } from "phaser";
 const config: Types.Core.GameConfig = {
   type: AUTO,
   parent: "game-container",
-  backgroundColor: "#000000",
+  backgroundColor: "#989898",
   scale: {
     width: 1200,
     height: 800,
     mode: Scale.ENVELOP,
     autoCenter: Scale.CENTER_BOTH,
   },
-  scene: [MainGame],
+  scene: [SceneNo1],
 };
 
 const StartGame = (parent: string) => {

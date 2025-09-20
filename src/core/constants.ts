@@ -1,3 +1,8 @@
+export const DEFAULT_TEXT_STYLE = {
+  color: "#000000",
+  fontSize: "20px",
+};
+
 export const CONSTANT = {
   DEFAULT: {
     BUTTON: {
@@ -5,10 +10,7 @@ export const CONSTANT = {
       H: 30,
       TEXT: "Button",
       COLOR: 0xffffff,
-      TEXT_STYLE: {
-        color: "#000000",
-        fontSize: "20px",
-      },
+      TEXT_STYLE: DEFAULT_TEXT_STYLE,
       TINT: {
         default: 0xffffff,
         hover: 0xb0b0b0,

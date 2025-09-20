@@ -10,7 +10,7 @@ type ButtonTintConfig = {
   // TODO: may add disabled state
 };
 export type ButtonConfig = {
-  size: V2;
+  size?: V2;
   texture?: string;
   text?: string;
   tint?: ButtonTintConfig;
@@ -45,8 +45,8 @@ export class Button extends GameObjects.Container {
       : scene.add.rectangle(
           0,
           0,
-          config?.size.x ?? CONSTANT.DEFAULT.BUTTON.W,
-          config?.size.y ?? CONSTANT.DEFAULT.BUTTON.H,
+          config?.size?.x ?? CONSTANT.DEFAULT.BUTTON.W,
+          config?.size?.y ?? CONSTANT.DEFAULT.BUTTON.H,
           CONSTANT.DEFAULT.BUTTON.COLOR
         );
     this.image.setInteractive();
