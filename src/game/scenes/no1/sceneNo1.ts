@@ -2,6 +2,7 @@ import { Scene } from "phaser";
 import { Button } from "../../common/button";
 import { Anchor } from "../../common/anchor";
 import { GameGrid } from "./grid";
+import { Cell } from "./cell";
 
 export class SceneNo1 extends Scene {
   constructor() {
@@ -17,6 +18,16 @@ export class SceneNo1 extends Scene {
 
     // Add callbacks
     btnAdd.on(Button.Events.ON_CLICK, grid.addNextCell, grid);
+    btnRemove.on(Button.Events.ON_CLICK, () => {
+      const selectedCells = grid
+        .getCells()
+        .map((elem, id) =>
+          (elem as Cell).isSelected ? [elem as Cell, id] : null
+        )
+        .filter(Boolean) as [Cell, number][];
+      selectedCells.forEach(([elem]) => elem && grid.removeCell(elem));
+      grid.updateCellPositions(selectedCells[0]?.[1]);
+    });
 
     // Visuals
     new Anchor(

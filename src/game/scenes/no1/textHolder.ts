@@ -2,44 +2,26 @@ import { GameObjects, Scene } from "phaser";
 import { GAME_CONFIG } from "../../common/config";
 import { Utils } from "../../../core/utils";
 
-export class TextHolder extends GameObjects.Graphics {
-  private text: GameObjects.Text;
+const CELL = GAME_CONFIG.SCENE_1.CELL;
+
+export class TextHolder extends GameObjects.Container {
+  protected shape: GameObjects.Shape;
 
   constructor(scene: Scene, text: string, x?: number, y?: number) {
-    super(scene, {
-      x,
-      y,
-      fillStyle: { color: GAME_CONFIG.SCENE_1.CELL.COLOR },
-      lineStyle: {
-        color: GAME_CONFIG.SCENE_1.CELL.OUTLINE.COLOR,
-        width: GAME_CONFIG.SCENE_1.CELL.OUTLINE.THICKNESS,
-      },
-    });
+    const shape = scene.add.circle(0, 0, CELL.RADIUS, CELL.DEFAULT_COLOR);
+    shape.setStrokeStyle(CELL.OUTLINE.THICKNESS, CELL.OUTLINE.COLOR);
+    const objText = scene.add.text(0, 0, text, CELL.TEXT_STYLE);
+    Utils.center(objText);
+    super(scene, x, y, [shape, objText]);
     scene.add.existing(this);
-    this.text = scene.add.text(
-      this.x,
-      this.y,
-      text,
-      GAME_CONFIG.SCENE_1.CELL.TEXT_STYLE
-    );
-    Utils.center(this.text);
-    this.initGraphics();
+    this.shape = shape;
   }
 
-  public override setPosition(
-    x?: number | undefined,
-    y?: number | undefined,
-    z?: number | undefined,
-    w?: number | undefined
-  ): this {
-    this.text?.setPosition(x, y, z, w);
-    return super.setPosition(x, y, z, w);
+  public setFillColor(color?: number) {
+    if (color !== undefined) this.shape.setFillStyle(color);
   }
 
-  private initGraphics() {
-    this.beginPath();
-    this.fillCircle(0, 0, GAME_CONFIG.SCENE_1.CELL.RADIUS);
-    this.strokePath();
-    this.closePath();
+  protected get radius(): number {
+    return GAME_CONFIG.SCENE_1.CELL.RADIUS;
   }
 }

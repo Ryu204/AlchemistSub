@@ -8,8 +8,8 @@ const config: Types.Core.GameConfig = {
   parent: "game-container",
   backgroundColor: "#989898",
   scale: {
-    width: 1200,
-    height: 800,
+    width: 1920,
+    height: 1080,
     mode: Scale.ENVELOP,
     autoCenter: Scale.CENTER_BOTH,
   },

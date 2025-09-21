@@ -2,9 +2,10 @@ import { GameObjects, Scene } from "phaser";
 import { V2 } from "../../../core/types";
 import { Utils } from "../../../core/utils";
 import { GAME_CONFIG } from "../../common/config";
-import { TextHolder } from "./textHolder";
+import { Cell } from "./cell";
 
 type CellObject = GameObjects.GameObject & V2;
+const MAX_CELLS = GAME_CONFIG.SCENE_1.GRID.x * GAME_CONFIG.SCENE_1.GRID.y;
 
 class GridContainer extends GameObjects.Container {
   private cells: CellObject[] = [];
@@ -15,17 +16,47 @@ class GridContainer extends GameObjects.Container {
     scene.add.existing(this);
   }
 
+  public getCells(): ReadonlyArray<Readonly<CellObject>> {
+    return this.cells;
+  }
+
   protected get cellCount(): number {
     return this.cells.length;
   }
 
   protected addCell(cell: CellObject) {
     Utils.assert(cell.scene === this.scene, "Cell was not added to scene");
+    if (this.cells.length >= MAX_CELLS) {
+      alert("Max cell amount reached! Remove some first.");
+      return;
+    }
     this.add(cell);
     this.cells.push(cell);
     const index = this.cells.length - 1;
     this.indexOf.set(cell, index);
     this.getPosition(index, cell);
+  }
+
+  public removeCell(cell: CellObject) {
+    const index = this.getCellIndex(cell);
+    this.cells.splice(index, 1);
+    this.remove(cell);
+    cell.destroy();
+    for (let id = index; id < this.cells.length; ++id) {
+      this.indexOf.set(this.cells[id], id);
+    }
+  }
+
+  public updateCellPositions(fromIndex: number = 0) {
+    for (let id = fromIndex; id < this.cells.length; ++id) {
+      const cell = this.cells[id];
+      this.getPosition(id, cell);
+    }
+  }
+
+  protected getCellIndex(cell: CellObject) {
+    Utils.assert(this.indexOf.has(cell), "Not belong to this grid");
+    return this.indexOf.get(cell)!;
   }
 
   private getPosition(index: number, out?: V2): V2 {
@@ -50,7 +81,7 @@ export class GameGrid extends GridContainer {
   }
 
   public addNextCell() {
-    const cell = new TextHolder(this.scene, this.nextCellValue.toString());
+    const cell = new Cell(this.scene, this.nextCellValue.toString());
     ++this.nextCellValue;
     this.addCell(cell);
   }

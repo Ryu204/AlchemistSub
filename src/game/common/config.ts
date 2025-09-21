@@ -2,7 +2,8 @@ export const GAME_CONFIG = {
   SCENE_1: {
     CELL: {
       RADIUS: 30,
-      COLOR: 0xffffff,
+      DEFAULT_COLOR: 0xffffff,
+      SELECTED_COLOR: 0x00dd00,
       OUTLINE: {
         COLOR: 0x000000,
         THICKNESS: 2,
