@@ -3,10 +3,11 @@ import { Button } from "../../common/button";
 import { Anchor } from "../../common/anchor";
 import { GameGrid } from "./grid";
 import { Cell } from "./cell";
+import { GAME_CONFIG } from "../../common/config";
 
 export class SceneNo1 extends Scene {
   constructor() {
-    super("Game");
+    super(GAME_CONFIG.SCENE_1.NAME);
   }
 
   create() {
@@ -28,6 +29,9 @@ export class SceneNo1 extends Scene {
       selectedCells.forEach(([elem]) => elem && grid.removeCell(elem));
       grid.updateCellPositions(selectedCells[0]?.[1]);
     });
+    btnNext.on(Button.Events.ON_CLICK, () =>
+      this.scene.start(GAME_CONFIG.SCENE_2.NAME)
+    );
 
     // Visuals
     new Anchor(
